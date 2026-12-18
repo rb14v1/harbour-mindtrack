@@ -22,9 +22,9 @@ provider "azurerm" {
 
 resource "azurerm_postgresql_flexible_server" "postgresql" {
   tags = var.common_tags
-  name                   = "psql-mindtracknewtest-61960"
-  resource_group_name    = "mindtracknewtest-61960"
-  location               = "eastus2"
+  name                   = "psql-mindtracknewtest11-92427"
+  resource_group_name    = "mindtracknewtest11-92427"
+  location               = "uk south"
   version                = "16"
   sku_name               = "B_Standard_B1ms"
   storage_mb             = 32768
@@ -58,7 +58,7 @@ data "azurerm_private_dns_zone" "postgresql_dns_zone" {
 
 resource "azurerm_private_dns_zone_virtual_network_link" "postgresql_dns_zone_link" {
   tags = var.common_tags
-  name                  = "link-mindtracknewtest-61960"
+  name                  = "link-mindtracknewtest11-92427"
   resource_group_name   = var.hub_resource_group
   private_dns_zone_name = data.azurerm_private_dns_zone.postgresql_dns_zone.name
   virtual_network_id    = var.vnet_id
@@ -66,9 +66,9 @@ resource "azurerm_private_dns_zone_virtual_network_link" "postgresql_dns_zone_li
 
 resource "azurerm_private_endpoint" "postgresql_pe" {
   tags = var.common_tags
-  name                = "pe-psql-mindtracknewtest-61960"
-  resource_group_name = "mindtracknewtest-61960"
-  location            = "eastus2"
+  name                = "pe-psql-mindtracknewtest11-92427"
+  resource_group_name = "mindtracknewtest11-92427"
+  location            = "uk south"
   subnet_id           = var.subnet_id
 
   private_service_connection {
